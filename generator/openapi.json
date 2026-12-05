@@ -170,11 +170,13 @@
 												"properties": {
 													"id": {
 														"type": "string",
-														"format": "uuid"
+														"format": "uuid",
+														"description": "The unique identifier for the saved URL."
 													},
 													"url": {
 														"type": "string",
-														"format": "uri"
+														"format": "uri",
+														"description": "The URL that was saved."
 													},
 													"metadata_status": {
 														"type": "string",
@@ -183,98 +185,231 @@
 															"success",
 															"fail",
 															"filtered"
-														]
+														],
+														"description": "The current metadata status of the saved URL."
 													},
 													"metadata_fetched_at": {
 														"type": [
 															"string",
 															"null"
 														],
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the metadata was last fetched."
 													},
 													"has_content": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 													},
 													"has_original": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 													},
 													"image_url": {
 														"type": [
 															"string",
 															"null"
 														],
-														"format": "uri"
+														"format": "uri",
+														"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 													},
 													"image_alt": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The alt text for the associated image."
 													},
 													"content_type": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The HTTP content-type of the saved URL."
 													},
 													"url_type": {
-														"type": "string"
+														"type": "string",
+														"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 													},
 													"site_name": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "Site name associated with the saved URL."
 													},
 													"title": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The title of the saved URL."
 													},
 													"description": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The description of the saved URL."
 													},
 													"is_favorite": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the saved URL is marked as a favorite."
 													},
 													"is_archived": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the saved URL has been archived."
 													},
 													"is_trashed": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the saved URL is currently in Trash."
 													},
 													"created_at": {
 														"type": "string",
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the save was created."
 													},
 													"updated_at": {
 														"type": "string",
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the save was last updated."
 													},
 													"last_added_at": {
 														"type": "string",
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 													},
 													"attributes": {
 														"type": "object",
-														"additionalProperties": {}
+														"properties": {
+															"from_label": {
+																"type": [
+																	"string",
+																	"null"
+																],
+																"description": "Original sender display name; null when the sender supplied none."
+															},
+															"from_email": {
+																"type": "string",
+																"description": "Original sender address; always present."
+															},
+															"message_id": {
+																"type": "string",
+																"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+															},
+															"body_size": {
+																"type": "number",
+																"description": "UTF-8 byte length of the stored original HTML at capture time."
+															},
+															"image": {
+																"type": [
+																	"object",
+																	"null"
+																],
+																"properties": {
+																	"url": {
+																		"type": "string"
+																	},
+																	"width": {
+																		"type": "number"
+																	},
+																	"height": {
+																		"type": "number"
+																	},
+																	"source": {
+																		"type": "string"
+																	},
+																	"alt": {
+																		"type": [
+																			"string",
+																			"null"
+																		]
+																	},
+																	"caption": {
+																		"type": [
+																			"string",
+																			"null"
+																		]
+																	}
+																},
+																"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+															},
+															"reading_time": {
+																"type": "number",
+																"description": "Whole minutes to read an article; present only when extraction found its content."
+															},
+															"source_format": {
+																"type": "string",
+																"enum": [
+																	"docx",
+																	"doc",
+																	"odt",
+																	"rtf",
+																	"pptx",
+																	"ppt",
+																	"odp"
+																]
+															},
+															"office_error_code": {
+																"type": "string",
+																"enum": [
+																	"office_too_large",
+																	"office_fetch_failed",
+																	"office_invalid",
+																	"office_encrypted",
+																	"office_convert_failed",
+																	"office_extraction_failed",
+																	"office_converter_not_configured",
+																	"office_converter_unreachable"
+																]
+															},
+															"pdf_error_code": {
+																"type": "string",
+																"enum": [
+																	"pdf_too_large",
+																	"pdf_fetch_failed",
+																	"pdf_invalid",
+																	"pdf_encrypted",
+																	"pdf_extraction_failed"
+																]
+															},
+															"fetch_error_code": {
+																"type": "string",
+																"enum": [
+																	"private_address_blocked",
+																	"reserved_address_blocked",
+																	"fetch_failed",
+																	"fetch_timeout",
+																	"tls_error",
+																	"too_large",
+																	"http_error"
+																]
+															},
+															"fetch_http_status": {
+																"type": "integer"
+															},
+															"byline": {
+																"type": "string"
+															},
+															"published_at": {
+																"type": "string"
+															}
+														},
+														"description": "Additional attributes associated with the saved URL."
 													},
 													"tags": {
 														"type": "array",
 														"items": {
 															"type": "string"
-														}
+														},
+														"description": "Tag names associated with the saved URL."
 													},
 													"read_at": {
 														"type": [
 															"string",
 															"null"
 														],
-														"format": "date-time"
+														"format": "date-time",
+														"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 													},
 													"reading_progress": {
 														"type": [
@@ -285,17 +420,20 @@
 															"ratio": {
 																"type": "number",
 																"minimum": 0,
-																"maximum": 1
+																"maximum": 1,
+																"description": "Scroll-derived reading percentage from 0 to 1."
 															},
 															"updated_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Server timestamp of the last persisted progress write."
 															}
 														},
 														"required": [
 															"ratio",
 															"updated_at"
-														]
+														],
+														"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 													}
 												},
 												"required": [
@@ -492,11 +630,13 @@
 									"properties": {
 										"id": {
 											"type": "string",
-											"format": "uuid"
+											"format": "uuid",
+											"description": "The unique identifier for the saved URL."
 										},
 										"url": {
 											"type": "string",
-											"format": "uri"
+											"format": "uri",
+											"description": "The URL that was saved."
 										},
 										"metadata_status": {
 											"type": "string",
@@ -505,98 +645,231 @@
 												"success",
 												"fail",
 												"filtered"
-											]
+											],
+											"description": "The current metadata status of the saved URL."
 										},
 										"metadata_fetched_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the metadata was last fetched."
 										},
 										"has_content": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 										},
 										"has_original": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 										},
 										"image_url": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "uri"
+											"format": "uri",
+											"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 										},
 										"image_alt": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The alt text for the associated image."
 										},
 										"content_type": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The HTTP content-type of the saved URL."
 										},
 										"url_type": {
-											"type": "string"
+											"type": "string",
+											"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 										},
 										"site_name": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "Site name associated with the saved URL."
 										},
 										"title": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The title of the saved URL."
 										},
 										"description": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The description of the saved URL."
 										},
 										"is_favorite": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is marked as a favorite."
 										},
 										"is_archived": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL has been archived."
 										},
 										"is_trashed": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is currently in Trash."
 										},
 										"created_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was created."
 										},
 										"updated_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last updated."
 										},
 										"last_added_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 										},
 										"attributes": {
 											"type": "object",
-											"additionalProperties": {}
+											"properties": {
+												"from_label": {
+													"type": [
+														"string",
+														"null"
+													],
+													"description": "Original sender display name; null when the sender supplied none."
+												},
+												"from_email": {
+													"type": "string",
+													"description": "Original sender address; always present."
+												},
+												"message_id": {
+													"type": "string",
+													"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+												},
+												"body_size": {
+													"type": "number",
+													"description": "UTF-8 byte length of the stored original HTML at capture time."
+												},
+												"image": {
+													"type": [
+														"object",
+														"null"
+													],
+													"properties": {
+														"url": {
+															"type": "string"
+														},
+														"width": {
+															"type": "number"
+														},
+														"height": {
+															"type": "number"
+														},
+														"source": {
+															"type": "string"
+														},
+														"alt": {
+															"type": [
+																"string",
+																"null"
+															]
+														},
+														"caption": {
+															"type": [
+																"string",
+																"null"
+															]
+														}
+													},
+													"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+												},
+												"reading_time": {
+													"type": "number",
+													"description": "Whole minutes to read an article; present only when extraction found its content."
+												},
+												"source_format": {
+													"type": "string",
+													"enum": [
+														"docx",
+														"doc",
+														"odt",
+														"rtf",
+														"pptx",
+														"ppt",
+														"odp"
+													]
+												},
+												"office_error_code": {
+													"type": "string",
+													"enum": [
+														"office_too_large",
+														"office_fetch_failed",
+														"office_invalid",
+														"office_encrypted",
+														"office_convert_failed",
+														"office_extraction_failed",
+														"office_converter_not_configured",
+														"office_converter_unreachable"
+													]
+												},
+												"pdf_error_code": {
+													"type": "string",
+													"enum": [
+														"pdf_too_large",
+														"pdf_fetch_failed",
+														"pdf_invalid",
+														"pdf_encrypted",
+														"pdf_extraction_failed"
+													]
+												},
+												"fetch_error_code": {
+													"type": "string",
+													"enum": [
+														"private_address_blocked",
+														"reserved_address_blocked",
+														"fetch_failed",
+														"fetch_timeout",
+														"tls_error",
+														"too_large",
+														"http_error"
+													]
+												},
+												"fetch_http_status": {
+													"type": "integer"
+												},
+												"byline": {
+													"type": "string"
+												},
+												"published_at": {
+													"type": "string"
+												}
+											},
+											"description": "Additional attributes associated with the saved URL."
 										},
 										"tags": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Tag names associated with the saved URL."
 										},
 										"read_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 										},
 										"reading_progress": {
 											"type": [
@@ -607,17 +880,20 @@
 												"ratio": {
 													"type": "number",
 													"minimum": 0,
-													"maximum": 1
+													"maximum": 1,
+													"description": "Scroll-derived reading percentage from 0 to 1."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Server timestamp of the last persisted progress write."
 												}
 											},
 											"required": [
 												"ratio",
 												"updated_at"
-											]
+											],
+											"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 										}
 									},
 									"required": [
@@ -658,11 +934,13 @@
 									"properties": {
 										"id": {
 											"type": "string",
-											"format": "uuid"
+											"format": "uuid",
+											"description": "The unique identifier for the saved URL."
 										},
 										"url": {
 											"type": "string",
-											"format": "uri"
+											"format": "uri",
+											"description": "The URL that was saved."
 										},
 										"metadata_status": {
 											"type": "string",
@@ -671,98 +949,231 @@
 												"success",
 												"fail",
 												"filtered"
-											]
+											],
+											"description": "The current metadata status of the saved URL."
 										},
 										"metadata_fetched_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the metadata was last fetched."
 										},
 										"has_content": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 										},
 										"has_original": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 										},
 										"image_url": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "uri"
+											"format": "uri",
+											"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 										},
 										"image_alt": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The alt text for the associated image."
 										},
 										"content_type": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The HTTP content-type of the saved URL."
 										},
 										"url_type": {
-											"type": "string"
+											"type": "string",
+											"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 										},
 										"site_name": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "Site name associated with the saved URL."
 										},
 										"title": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The title of the saved URL."
 										},
 										"description": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The description of the saved URL."
 										},
 										"is_favorite": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is marked as a favorite."
 										},
 										"is_archived": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL has been archived."
 										},
 										"is_trashed": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is currently in Trash."
 										},
 										"created_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was created."
 										},
 										"updated_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last updated."
 										},
 										"last_added_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 										},
 										"attributes": {
 											"type": "object",
-											"additionalProperties": {}
+											"properties": {
+												"from_label": {
+													"type": [
+														"string",
+														"null"
+													],
+													"description": "Original sender display name; null when the sender supplied none."
+												},
+												"from_email": {
+													"type": "string",
+													"description": "Original sender address; always present."
+												},
+												"message_id": {
+													"type": "string",
+													"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+												},
+												"body_size": {
+													"type": "number",
+													"description": "UTF-8 byte length of the stored original HTML at capture time."
+												},
+												"image": {
+													"type": [
+														"object",
+														"null"
+													],
+													"properties": {
+														"url": {
+															"type": "string"
+														},
+														"width": {
+															"type": "number"
+														},
+														"height": {
+															"type": "number"
+														},
+														"source": {
+															"type": "string"
+														},
+														"alt": {
+															"type": [
+																"string",
+																"null"
+															]
+														},
+														"caption": {
+															"type": [
+																"string",
+																"null"
+															]
+														}
+													},
+													"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+												},
+												"reading_time": {
+													"type": "number",
+													"description": "Whole minutes to read an article; present only when extraction found its content."
+												},
+												"source_format": {
+													"type": "string",
+													"enum": [
+														"docx",
+														"doc",
+														"odt",
+														"rtf",
+														"pptx",
+														"ppt",
+														"odp"
+													]
+												},
+												"office_error_code": {
+													"type": "string",
+													"enum": [
+														"office_too_large",
+														"office_fetch_failed",
+														"office_invalid",
+														"office_encrypted",
+														"office_convert_failed",
+														"office_extraction_failed",
+														"office_converter_not_configured",
+														"office_converter_unreachable"
+													]
+												},
+												"pdf_error_code": {
+													"type": "string",
+													"enum": [
+														"pdf_too_large",
+														"pdf_fetch_failed",
+														"pdf_invalid",
+														"pdf_encrypted",
+														"pdf_extraction_failed"
+													]
+												},
+												"fetch_error_code": {
+													"type": "string",
+													"enum": [
+														"private_address_blocked",
+														"reserved_address_blocked",
+														"fetch_failed",
+														"fetch_timeout",
+														"tls_error",
+														"too_large",
+														"http_error"
+													]
+												},
+												"fetch_http_status": {
+													"type": "integer"
+												},
+												"byline": {
+													"type": "string"
+												},
+												"published_at": {
+													"type": "string"
+												}
+											},
+											"description": "Additional attributes associated with the saved URL."
 										},
 										"tags": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Tag names associated with the saved URL."
 										},
 										"read_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 										},
 										"reading_progress": {
 											"type": [
@@ -773,17 +1184,20 @@
 												"ratio": {
 													"type": "number",
 													"minimum": 0,
-													"maximum": 1
+													"maximum": 1,
+													"description": "Scroll-derived reading percentage from 0 to 1."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Server timestamp of the last persisted progress write."
 												}
 											},
 											"required": [
 												"ratio",
 												"updated_at"
-											]
+											],
+											"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 										}
 									},
 									"required": [
@@ -1036,11 +1450,13 @@
 														"properties": {
 															"id": {
 																"type": "string",
-																"format": "uuid"
+																"format": "uuid",
+																"description": "The unique identifier for the saved URL."
 															},
 															"url": {
 																"type": "string",
-																"format": "uri"
+																"format": "uri",
+																"description": "The URL that was saved."
 															},
 															"metadata_status": {
 																"type": "string",
@@ -1049,98 +1465,231 @@
 																	"success",
 																	"fail",
 																	"filtered"
-																]
+																],
+																"description": "The current metadata status of the saved URL."
 															},
 															"metadata_fetched_at": {
 																"type": [
 																	"string",
 																	"null"
 																],
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the metadata was last fetched."
 															},
 															"has_content": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 															},
 															"has_original": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 															},
 															"image_url": {
 																"type": [
 																	"string",
 																	"null"
 																],
-																"format": "uri"
+																"format": "uri",
+																"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 															},
 															"image_alt": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The alt text for the associated image."
 															},
 															"content_type": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The HTTP content-type of the saved URL."
 															},
 															"url_type": {
-																"type": "string"
+																"type": "string",
+																"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 															},
 															"site_name": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "Site name associated with the saved URL."
 															},
 															"title": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The title of the saved URL."
 															},
 															"description": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The description of the saved URL."
 															},
 															"is_favorite": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the saved URL is marked as a favorite."
 															},
 															"is_archived": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the saved URL has been archived."
 															},
 															"is_trashed": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the saved URL is currently in Trash."
 															},
 															"created_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the save was created."
 															},
 															"updated_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the save was last updated."
 															},
 															"last_added_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 															},
 															"attributes": {
 																"type": "object",
-																"additionalProperties": {}
+																"properties": {
+																	"from_label": {
+																		"type": [
+																			"string",
+																			"null"
+																		],
+																		"description": "Original sender display name; null when the sender supplied none."
+																	},
+																	"from_email": {
+																		"type": "string",
+																		"description": "Original sender address; always present."
+																	},
+																	"message_id": {
+																		"type": "string",
+																		"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+																	},
+																	"body_size": {
+																		"type": "number",
+																		"description": "UTF-8 byte length of the stored original HTML at capture time."
+																	},
+																	"image": {
+																		"type": [
+																			"object",
+																			"null"
+																		],
+																		"properties": {
+																			"url": {
+																				"type": "string"
+																			},
+																			"width": {
+																				"type": "number"
+																			},
+																			"height": {
+																				"type": "number"
+																			},
+																			"source": {
+																				"type": "string"
+																			},
+																			"alt": {
+																				"type": [
+																					"string",
+																					"null"
+																				]
+																			},
+																			"caption": {
+																				"type": [
+																					"string",
+																					"null"
+																				]
+																			}
+																		},
+																		"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+																	},
+																	"reading_time": {
+																		"type": "number",
+																		"description": "Whole minutes to read an article; present only when extraction found its content."
+																	},
+																	"source_format": {
+																		"type": "string",
+																		"enum": [
+																			"docx",
+																			"doc",
+																			"odt",
+																			"rtf",
+																			"pptx",
+																			"ppt",
+																			"odp"
+																		]
+																	},
+																	"office_error_code": {
+																		"type": "string",
+																		"enum": [
+																			"office_too_large",
+																			"office_fetch_failed",
+																			"office_invalid",
+																			"office_encrypted",
+																			"office_convert_failed",
+																			"office_extraction_failed",
+																			"office_converter_not_configured",
+																			"office_converter_unreachable"
+																		]
+																	},
+																	"pdf_error_code": {
+																		"type": "string",
+																		"enum": [
+																			"pdf_too_large",
+																			"pdf_fetch_failed",
+																			"pdf_invalid",
+																			"pdf_encrypted",
+																			"pdf_extraction_failed"
+																		]
+																	},
+																	"fetch_error_code": {
+																		"type": "string",
+																		"enum": [
+																			"private_address_blocked",
+																			"reserved_address_blocked",
+																			"fetch_failed",
+																			"fetch_timeout",
+																			"tls_error",
+																			"too_large",
+																			"http_error"
+																		]
+																	},
+																	"fetch_http_status": {
+																		"type": "integer"
+																	},
+																	"byline": {
+																		"type": "string"
+																	},
+																	"published_at": {
+																		"type": "string"
+																	}
+																},
+																"description": "Additional attributes associated with the saved URL."
 															},
 															"tags": {
 																"type": "array",
 																"items": {
 																	"type": "string"
-																}
+																},
+																"description": "Tag names associated with the saved URL."
 															},
 															"read_at": {
 																"type": [
 																	"string",
 																	"null"
 																],
-																"format": "date-time"
+																"format": "date-time",
+																"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 															},
 															"reading_progress": {
 																"type": [
@@ -1151,17 +1700,20 @@
 																	"ratio": {
 																		"type": "number",
 																		"minimum": 0,
-																		"maximum": 1
+																		"maximum": 1,
+																		"description": "Scroll-derived reading percentage from 0 to 1."
 																	},
 																	"updated_at": {
 																		"type": "string",
-																		"format": "date-time"
+																		"format": "date-time",
+																		"description": "Server timestamp of the last persisted progress write."
 																	}
 																},
 																"required": [
 																	"ratio",
 																	"updated_at"
-																]
+																],
+																"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 															}
 														},
 														"required": [
@@ -1481,11 +2033,13 @@
 									"properties": {
 										"id": {
 											"type": "string",
-											"format": "uuid"
+											"format": "uuid",
+											"description": "The unique identifier for the saved URL."
 										},
 										"url": {
 											"type": "string",
-											"format": "uri"
+											"format": "uri",
+											"description": "The URL that was saved."
 										},
 										"metadata_status": {
 											"type": "string",
@@ -1494,98 +2048,231 @@
 												"success",
 												"fail",
 												"filtered"
-											]
+											],
+											"description": "The current metadata status of the saved URL."
 										},
 										"metadata_fetched_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the metadata was last fetched."
 										},
 										"has_content": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 										},
 										"has_original": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 										},
 										"image_url": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "uri"
+											"format": "uri",
+											"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 										},
 										"image_alt": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The alt text for the associated image."
 										},
 										"content_type": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The HTTP content-type of the saved URL."
 										},
 										"url_type": {
-											"type": "string"
+											"type": "string",
+											"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 										},
 										"site_name": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "Site name associated with the saved URL."
 										},
 										"title": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The title of the saved URL."
 										},
 										"description": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The description of the saved URL."
 										},
 										"is_favorite": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is marked as a favorite."
 										},
 										"is_archived": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL has been archived."
 										},
 										"is_trashed": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is currently in Trash."
 										},
 										"created_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was created."
 										},
 										"updated_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last updated."
 										},
 										"last_added_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 										},
 										"attributes": {
 											"type": "object",
-											"additionalProperties": {}
+											"properties": {
+												"from_label": {
+													"type": [
+														"string",
+														"null"
+													],
+													"description": "Original sender display name; null when the sender supplied none."
+												},
+												"from_email": {
+													"type": "string",
+													"description": "Original sender address; always present."
+												},
+												"message_id": {
+													"type": "string",
+													"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+												},
+												"body_size": {
+													"type": "number",
+													"description": "UTF-8 byte length of the stored original HTML at capture time."
+												},
+												"image": {
+													"type": [
+														"object",
+														"null"
+													],
+													"properties": {
+														"url": {
+															"type": "string"
+														},
+														"width": {
+															"type": "number"
+														},
+														"height": {
+															"type": "number"
+														},
+														"source": {
+															"type": "string"
+														},
+														"alt": {
+															"type": [
+																"string",
+																"null"
+															]
+														},
+														"caption": {
+															"type": [
+																"string",
+																"null"
+															]
+														}
+													},
+													"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+												},
+												"reading_time": {
+													"type": "number",
+													"description": "Whole minutes to read an article; present only when extraction found its content."
+												},
+												"source_format": {
+													"type": "string",
+													"enum": [
+														"docx",
+														"doc",
+														"odt",
+														"rtf",
+														"pptx",
+														"ppt",
+														"odp"
+													]
+												},
+												"office_error_code": {
+													"type": "string",
+													"enum": [
+														"office_too_large",
+														"office_fetch_failed",
+														"office_invalid",
+														"office_encrypted",
+														"office_convert_failed",
+														"office_extraction_failed",
+														"office_converter_not_configured",
+														"office_converter_unreachable"
+													]
+												},
+												"pdf_error_code": {
+													"type": "string",
+													"enum": [
+														"pdf_too_large",
+														"pdf_fetch_failed",
+														"pdf_invalid",
+														"pdf_encrypted",
+														"pdf_extraction_failed"
+													]
+												},
+												"fetch_error_code": {
+													"type": "string",
+													"enum": [
+														"private_address_blocked",
+														"reserved_address_blocked",
+														"fetch_failed",
+														"fetch_timeout",
+														"tls_error",
+														"too_large",
+														"http_error"
+													]
+												},
+												"fetch_http_status": {
+													"type": "integer"
+												},
+												"byline": {
+													"type": "string"
+												},
+												"published_at": {
+													"type": "string"
+												}
+											},
+											"description": "Additional attributes associated with the saved URL."
 										},
 										"tags": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Tag names associated with the saved URL."
 										},
 										"read_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 										},
 										"reading_progress": {
 											"type": [
@@ -1596,17 +2283,20 @@
 												"ratio": {
 													"type": "number",
 													"minimum": 0,
-													"maximum": 1
+													"maximum": 1,
+													"description": "Scroll-derived reading percentage from 0 to 1."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Server timestamp of the last persisted progress write."
 												}
 											},
 											"required": [
 												"ratio",
 												"updated_at"
-											]
+											],
+											"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 										}
 									},
 									"required": [
@@ -1781,11 +2471,13 @@
 									"properties": {
 										"id": {
 											"type": "string",
-											"format": "uuid"
+											"format": "uuid",
+											"description": "The unique identifier for the saved URL."
 										},
 										"url": {
 											"type": "string",
-											"format": "uri"
+											"format": "uri",
+											"description": "The URL that was saved."
 										},
 										"metadata_status": {
 											"type": "string",
@@ -1794,98 +2486,231 @@
 												"success",
 												"fail",
 												"filtered"
-											]
+											],
+											"description": "The current metadata status of the saved URL."
 										},
 										"metadata_fetched_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the metadata was last fetched."
 										},
 										"has_content": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 										},
 										"has_original": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 										},
 										"image_url": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "uri"
+											"format": "uri",
+											"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 										},
 										"image_alt": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The alt text for the associated image."
 										},
 										"content_type": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The HTTP content-type of the saved URL."
 										},
 										"url_type": {
-											"type": "string"
+											"type": "string",
+											"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 										},
 										"site_name": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "Site name associated with the saved URL."
 										},
 										"title": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The title of the saved URL."
 										},
 										"description": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The description of the saved URL."
 										},
 										"is_favorite": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is marked as a favorite."
 										},
 										"is_archived": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL has been archived."
 										},
 										"is_trashed": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is currently in Trash."
 										},
 										"created_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was created."
 										},
 										"updated_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last updated."
 										},
 										"last_added_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 										},
 										"attributes": {
 											"type": "object",
-											"additionalProperties": {}
+											"properties": {
+												"from_label": {
+													"type": [
+														"string",
+														"null"
+													],
+													"description": "Original sender display name; null when the sender supplied none."
+												},
+												"from_email": {
+													"type": "string",
+													"description": "Original sender address; always present."
+												},
+												"message_id": {
+													"type": "string",
+													"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+												},
+												"body_size": {
+													"type": "number",
+													"description": "UTF-8 byte length of the stored original HTML at capture time."
+												},
+												"image": {
+													"type": [
+														"object",
+														"null"
+													],
+													"properties": {
+														"url": {
+															"type": "string"
+														},
+														"width": {
+															"type": "number"
+														},
+														"height": {
+															"type": "number"
+														},
+														"source": {
+															"type": "string"
+														},
+														"alt": {
+															"type": [
+																"string",
+																"null"
+															]
+														},
+														"caption": {
+															"type": [
+																"string",
+																"null"
+															]
+														}
+													},
+													"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+												},
+												"reading_time": {
+													"type": "number",
+													"description": "Whole minutes to read an article; present only when extraction found its content."
+												},
+												"source_format": {
+													"type": "string",
+													"enum": [
+														"docx",
+														"doc",
+														"odt",
+														"rtf",
+														"pptx",
+														"ppt",
+														"odp"
+													]
+												},
+												"office_error_code": {
+													"type": "string",
+													"enum": [
+														"office_too_large",
+														"office_fetch_failed",
+														"office_invalid",
+														"office_encrypted",
+														"office_convert_failed",
+														"office_extraction_failed",
+														"office_converter_not_configured",
+														"office_converter_unreachable"
+													]
+												},
+												"pdf_error_code": {
+													"type": "string",
+													"enum": [
+														"pdf_too_large",
+														"pdf_fetch_failed",
+														"pdf_invalid",
+														"pdf_encrypted",
+														"pdf_extraction_failed"
+													]
+												},
+												"fetch_error_code": {
+													"type": "string",
+													"enum": [
+														"private_address_blocked",
+														"reserved_address_blocked",
+														"fetch_failed",
+														"fetch_timeout",
+														"tls_error",
+														"too_large",
+														"http_error"
+													]
+												},
+												"fetch_http_status": {
+													"type": "integer"
+												},
+												"byline": {
+													"type": "string"
+												},
+												"published_at": {
+													"type": "string"
+												}
+											},
+											"description": "Additional attributes associated with the saved URL."
 										},
 										"tags": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Tag names associated with the saved URL."
 										},
 										"read_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 										},
 										"reading_progress": {
 											"type": [
@@ -1896,17 +2721,20 @@
 												"ratio": {
 													"type": "number",
 													"minimum": 0,
-													"maximum": 1
+													"maximum": 1,
+													"description": "Scroll-derived reading percentage from 0 to 1."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Server timestamp of the last persisted progress write."
 												}
 											},
 											"required": [
 												"ratio",
 												"updated_at"
-											]
+											],
+											"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 										}
 									},
 									"required": [
@@ -2062,11 +2890,13 @@
 									"properties": {
 										"id": {
 											"type": "string",
-											"format": "uuid"
+											"format": "uuid",
+											"description": "The unique identifier for the saved URL."
 										},
 										"url": {
 											"type": "string",
-											"format": "uri"
+											"format": "uri",
+											"description": "The URL that was saved."
 										},
 										"metadata_status": {
 											"type": "string",
@@ -2075,98 +2905,231 @@
 												"success",
 												"fail",
 												"filtered"
-											]
+											],
+											"description": "The current metadata status of the saved URL."
 										},
 										"metadata_fetched_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the metadata was last fetched."
 										},
 										"has_content": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 										},
 										"has_original": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 										},
 										"image_url": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "uri"
+											"format": "uri",
+											"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 										},
 										"image_alt": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The alt text for the associated image."
 										},
 										"content_type": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The HTTP content-type of the saved URL."
 										},
 										"url_type": {
-											"type": "string"
+											"type": "string",
+											"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 										},
 										"site_name": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "Site name associated with the saved URL."
 										},
 										"title": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The title of the saved URL."
 										},
 										"description": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The description of the saved URL."
 										},
 										"is_favorite": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is marked as a favorite."
 										},
 										"is_archived": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL has been archived."
 										},
 										"is_trashed": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is currently in Trash."
 										},
 										"created_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was created."
 										},
 										"updated_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last updated."
 										},
 										"last_added_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 										},
 										"attributes": {
 											"type": "object",
-											"additionalProperties": {}
+											"properties": {
+												"from_label": {
+													"type": [
+														"string",
+														"null"
+													],
+													"description": "Original sender display name; null when the sender supplied none."
+												},
+												"from_email": {
+													"type": "string",
+													"description": "Original sender address; always present."
+												},
+												"message_id": {
+													"type": "string",
+													"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+												},
+												"body_size": {
+													"type": "number",
+													"description": "UTF-8 byte length of the stored original HTML at capture time."
+												},
+												"image": {
+													"type": [
+														"object",
+														"null"
+													],
+													"properties": {
+														"url": {
+															"type": "string"
+														},
+														"width": {
+															"type": "number"
+														},
+														"height": {
+															"type": "number"
+														},
+														"source": {
+															"type": "string"
+														},
+														"alt": {
+															"type": [
+																"string",
+																"null"
+															]
+														},
+														"caption": {
+															"type": [
+																"string",
+																"null"
+															]
+														}
+													},
+													"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+												},
+												"reading_time": {
+													"type": "number",
+													"description": "Whole minutes to read an article; present only when extraction found its content."
+												},
+												"source_format": {
+													"type": "string",
+													"enum": [
+														"docx",
+														"doc",
+														"odt",
+														"rtf",
+														"pptx",
+														"ppt",
+														"odp"
+													]
+												},
+												"office_error_code": {
+													"type": "string",
+													"enum": [
+														"office_too_large",
+														"office_fetch_failed",
+														"office_invalid",
+														"office_encrypted",
+														"office_convert_failed",
+														"office_extraction_failed",
+														"office_converter_not_configured",
+														"office_converter_unreachable"
+													]
+												},
+												"pdf_error_code": {
+													"type": "string",
+													"enum": [
+														"pdf_too_large",
+														"pdf_fetch_failed",
+														"pdf_invalid",
+														"pdf_encrypted",
+														"pdf_extraction_failed"
+													]
+												},
+												"fetch_error_code": {
+													"type": "string",
+													"enum": [
+														"private_address_blocked",
+														"reserved_address_blocked",
+														"fetch_failed",
+														"fetch_timeout",
+														"tls_error",
+														"too_large",
+														"http_error"
+													]
+												},
+												"fetch_http_status": {
+													"type": "integer"
+												},
+												"byline": {
+													"type": "string"
+												},
+												"published_at": {
+													"type": "string"
+												}
+											},
+											"description": "Additional attributes associated with the saved URL."
 										},
 										"tags": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Tag names associated with the saved URL."
 										},
 										"read_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 										},
 										"reading_progress": {
 											"type": [
@@ -2177,17 +3140,20 @@
 												"ratio": {
 													"type": "number",
 													"minimum": 0,
-													"maximum": 1
+													"maximum": 1,
+													"description": "Scroll-derived reading percentage from 0 to 1."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Server timestamp of the last persisted progress write."
 												}
 											},
 											"required": [
 												"ratio",
 												"updated_at"
-											]
+											],
+											"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 										}
 									},
 									"required": [
@@ -2641,32 +3607,56 @@
 													"format": "uuid"
 												},
 												"location": {
-													"type": "object",
-													"properties": {
-														"startPath": {
-															"type": "array",
-															"items": {
-																"type": "number"
-															}
+													"anyOf": [
+														{
+															"type": "object",
+															"properties": {
+																"kind": {
+																	"type": "string",
+																	"enum": [
+																		"pdf"
+																	]
+																},
+																"page": {
+																	"type": "integer",
+																	"minimum": 1,
+																	"maximum": 100000
+																}
+															},
+															"required": [
+																"kind",
+																"page"
+															]
 														},
-														"startOffset": {
-															"type": "number"
-														},
-														"endPath": {
-															"type": "array",
-															"items": {
-																"type": "number"
-															}
-														},
-														"endOffset": {
-															"type": "number"
+														{
+															"type": "object",
+															"properties": {
+																"startPath": {
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	}
+																},
+																"startOffset": {
+																	"type": "number"
+																},
+																"endPath": {
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	}
+																},
+																"endOffset": {
+																	"type": "number"
+																}
+															},
+															"required": [
+																"startPath",
+																"startOffset",
+																"endPath",
+																"endOffset"
+															]
 														}
-													},
-													"required": [
-														"startPath",
-														"startOffset",
-														"endPath",
-														"endOffset"
 													]
 												},
 												"source": {
@@ -3213,13 +4203,16 @@
 													"type": "object",
 													"properties": {
 														"segmentIndex": {
-															"type": "number"
+															"type": "number",
+															"description": "The segment that will be spoken next, the last confirmed position. Equal to `segmentCount` only when `completed` is true."
 														},
 														"segmentCount": {
-															"type": "number"
+															"type": "number",
+															"description": "How many segments the article split into when this position was recorded, so a later session can remap the index proportionally when the article's content has changed."
 														},
 														"completed": {
-															"type": "boolean"
+															"type": "boolean",
+															"description": "Whether the article was listened to the end."
 														}
 													},
 													"required": [
@@ -3232,16 +4225,19 @@
 													"type": "string",
 													"enum": [
 														"web"
-													]
+													],
+													"description": "Web-only today. Recorded for parity with reading progress."
 												},
 												"client_updated_at": {
-													"type": "string"
+													"type": "string",
+													"description": "Client-observed timestamp, kept for diagnostics only."
 												},
 												"created_at": {
 													"type": "string"
 												},
 												"updated_at": {
-													"type": "string"
+													"type": "string",
+													"description": "Server timestamp. Authoritative for recency."
 												}
 											},
 											"required": [
@@ -3441,13 +4437,16 @@
 													"type": "object",
 													"properties": {
 														"segmentIndex": {
-															"type": "number"
+															"type": "number",
+															"description": "The segment that will be spoken next, the last confirmed position. Equal to `segmentCount` only when `completed` is true."
 														},
 														"segmentCount": {
-															"type": "number"
+															"type": "number",
+															"description": "How many segments the article split into when this position was recorded, so a later session can remap the index proportionally when the article's content has changed."
 														},
 														"completed": {
-															"type": "boolean"
+															"type": "boolean",
+															"description": "Whether the article was listened to the end."
 														}
 													},
 													"required": [
@@ -3460,16 +4459,19 @@
 													"type": "string",
 													"enum": [
 														"web"
-													]
+													],
+													"description": "Web-only today. Recorded for parity with reading progress."
 												},
 												"client_updated_at": {
-													"type": "string"
+													"type": "string",
+													"description": "Client-observed timestamp, kept for diagnostics only."
 												},
 												"created_at": {
 													"type": "string"
 												},
 												"updated_at": {
-													"type": "string"
+													"type": "string",
+													"description": "Server timestamp. Authoritative for recency."
 												}
 											},
 											"required": [
@@ -3655,11 +4657,13 @@
 									"properties": {
 										"id": {
 											"type": "string",
-											"format": "uuid"
+											"format": "uuid",
+											"description": "The unique identifier for the saved URL."
 										},
 										"url": {
 											"type": "string",
-											"format": "uri"
+											"format": "uri",
+											"description": "The URL that was saved."
 										},
 										"metadata_status": {
 											"type": "string",
@@ -3668,98 +4672,231 @@
 												"success",
 												"fail",
 												"filtered"
-											]
+											],
+											"description": "The current metadata status of the saved URL."
 										},
 										"metadata_fetched_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the metadata was last fetched."
 										},
 										"has_content": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 										},
 										"has_original": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 										},
 										"image_url": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "uri"
+											"format": "uri",
+											"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 										},
 										"image_alt": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The alt text for the associated image."
 										},
 										"content_type": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The HTTP content-type of the saved URL."
 										},
 										"url_type": {
-											"type": "string"
+											"type": "string",
+											"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 										},
 										"site_name": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "Site name associated with the saved URL."
 										},
 										"title": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The title of the saved URL."
 										},
 										"description": {
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The description of the saved URL."
 										},
 										"is_favorite": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is marked as a favorite."
 										},
 										"is_archived": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL has been archived."
 										},
 										"is_trashed": {
-											"type": "boolean"
+											"type": "boolean",
+											"description": "Whether the saved URL is currently in Trash."
 										},
 										"created_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was created."
 										},
 										"updated_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last updated."
 										},
 										"last_added_at": {
 											"type": "string",
-											"format": "date-time"
+											"format": "date-time",
+											"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 										},
 										"attributes": {
 											"type": "object",
-											"additionalProperties": {}
+											"properties": {
+												"from_label": {
+													"type": [
+														"string",
+														"null"
+													],
+													"description": "Original sender display name; null when the sender supplied none."
+												},
+												"from_email": {
+													"type": "string",
+													"description": "Original sender address; always present."
+												},
+												"message_id": {
+													"type": "string",
+													"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+												},
+												"body_size": {
+													"type": "number",
+													"description": "UTF-8 byte length of the stored original HTML at capture time."
+												},
+												"image": {
+													"type": [
+														"object",
+														"null"
+													],
+													"properties": {
+														"url": {
+															"type": "string"
+														},
+														"width": {
+															"type": "number"
+														},
+														"height": {
+															"type": "number"
+														},
+														"source": {
+															"type": "string"
+														},
+														"alt": {
+															"type": [
+																"string",
+																"null"
+															]
+														},
+														"caption": {
+															"type": [
+																"string",
+																"null"
+															]
+														}
+													},
+													"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+												},
+												"reading_time": {
+													"type": "number",
+													"description": "Whole minutes to read an article; present only when extraction found its content."
+												},
+												"source_format": {
+													"type": "string",
+													"enum": [
+														"docx",
+														"doc",
+														"odt",
+														"rtf",
+														"pptx",
+														"ppt",
+														"odp"
+													]
+												},
+												"office_error_code": {
+													"type": "string",
+													"enum": [
+														"office_too_large",
+														"office_fetch_failed",
+														"office_invalid",
+														"office_encrypted",
+														"office_convert_failed",
+														"office_extraction_failed",
+														"office_converter_not_configured",
+														"office_converter_unreachable"
+													]
+												},
+												"pdf_error_code": {
+													"type": "string",
+													"enum": [
+														"pdf_too_large",
+														"pdf_fetch_failed",
+														"pdf_invalid",
+														"pdf_encrypted",
+														"pdf_extraction_failed"
+													]
+												},
+												"fetch_error_code": {
+													"type": "string",
+													"enum": [
+														"private_address_blocked",
+														"reserved_address_blocked",
+														"fetch_failed",
+														"fetch_timeout",
+														"tls_error",
+														"too_large",
+														"http_error"
+													]
+												},
+												"fetch_http_status": {
+													"type": "integer"
+												},
+												"byline": {
+													"type": "string"
+												},
+												"published_at": {
+													"type": "string"
+												}
+											},
+											"description": "Additional attributes associated with the saved URL."
 										},
 										"tags": {
 											"type": "array",
 											"items": {
 												"type": "string"
-											}
+											},
+											"description": "Tag names associated with the saved URL."
 										},
 										"read_at": {
 											"type": [
 												"string",
 												"null"
 											],
-											"format": "date-time"
+											"format": "date-time",
+											"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 										},
 										"reading_progress": {
 											"type": [
@@ -3770,17 +4907,20 @@
 												"ratio": {
 													"type": "number",
 													"minimum": 0,
-													"maximum": 1
+													"maximum": 1,
+													"description": "Scroll-derived reading percentage from 0 to 1."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Server timestamp of the last persisted progress write."
 												}
 											},
 											"required": [
 												"ratio",
 												"updated_at"
-											]
+											],
+											"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 										}
 									},
 									"required": [
@@ -3951,8 +5091,109 @@
 														"type": "string"
 													},
 													"location": {
-														"type": "object",
-														"additionalProperties": {}
+														"anyOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"startPath": {
+																		"type": "array",
+																		"items": {
+																			"type": "number"
+																		}
+																	},
+																	"startOffset": {
+																		"type": "integer",
+																		"minimum": 0
+																	},
+																	"endPath": {
+																		"type": "array",
+																		"items": {
+																			"type": "number"
+																		}
+																	},
+																	"endOffset": {
+																		"type": "integer",
+																		"minimum": 0
+																	}
+																},
+																"required": [
+																	"startPath",
+																	"startOffset",
+																	"endPath",
+																	"endOffset"
+																]
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"kind": {
+																		"type": "string",
+																		"enum": [
+																			"pdf"
+																		]
+																	},
+																	"page": {
+																		"type": "integer",
+																		"minimum": 1,
+																		"maximum": 100000
+																	},
+																	"start": {
+																		"type": "integer",
+																		"minimum": 0
+																	},
+																	"end": {
+																		"type": "integer",
+																		"exclusiveMinimum": 0
+																	},
+																	"rects": {
+																		"type": "array",
+																		"items": {
+																			"type": "object",
+																			"properties": {
+																				"x": {
+																					"type": "number",
+																					"minimum": 0,
+																					"maximum": 1
+																				},
+																				"y": {
+																					"type": "number",
+																					"minimum": 0,
+																					"maximum": 1
+																				},
+																				"w": {
+																					"type": "number",
+																					"exclusiveMinimum": 0,
+																					"maximum": 1
+																				},
+																				"h": {
+																					"type": "number",
+																					"exclusiveMinimum": 0,
+																					"maximum": 1
+																				}
+																			},
+																			"required": [
+																				"x",
+																				"y",
+																				"w",
+																				"h"
+																			]
+																		},
+																		"minItems": 1,
+																		"maxItems": 64
+																	}
+																},
+																"required": [
+																	"kind",
+																	"page",
+																	"start",
+																	"end",
+																	"rects"
+																]
+															},
+															{
+																"type": "null"
+															}
+														]
 													},
 													"created_at": {
 														"type": "string"
@@ -3964,7 +5205,8 @@
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The highlight's plain-text comment, or null when it has none. Comment timestamps are replication metadata and stay out of the public API."
 													}
 												},
 												"required": [
@@ -4227,8 +5469,109 @@
 											"type": "string"
 										},
 										"location": {
-											"type": "object",
-											"additionalProperties": {}
+											"anyOf": [
+												{
+													"type": "object",
+													"properties": {
+														"startPath": {
+															"type": "array",
+															"items": {
+																"type": "number"
+															}
+														},
+														"startOffset": {
+															"type": "integer",
+															"minimum": 0
+														},
+														"endPath": {
+															"type": "array",
+															"items": {
+																"type": "number"
+															}
+														},
+														"endOffset": {
+															"type": "integer",
+															"minimum": 0
+														}
+													},
+													"required": [
+														"startPath",
+														"startOffset",
+														"endPath",
+														"endOffset"
+													]
+												},
+												{
+													"type": "object",
+													"properties": {
+														"kind": {
+															"type": "string",
+															"enum": [
+																"pdf"
+															]
+														},
+														"page": {
+															"type": "integer",
+															"minimum": 1,
+															"maximum": 100000
+														},
+														"start": {
+															"type": "integer",
+															"minimum": 0
+														},
+														"end": {
+															"type": "integer",
+															"exclusiveMinimum": 0
+														},
+														"rects": {
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"x": {
+																		"type": "number",
+																		"minimum": 0,
+																		"maximum": 1
+																	},
+																	"y": {
+																		"type": "number",
+																		"minimum": 0,
+																		"maximum": 1
+																	},
+																	"w": {
+																		"type": "number",
+																		"exclusiveMinimum": 0,
+																		"maximum": 1
+																	},
+																	"h": {
+																		"type": "number",
+																		"exclusiveMinimum": 0,
+																		"maximum": 1
+																	}
+																},
+																"required": [
+																	"x",
+																	"y",
+																	"w",
+																	"h"
+																]
+															},
+															"minItems": 1,
+															"maxItems": 64
+														}
+													},
+													"required": [
+														"kind",
+														"page",
+														"start",
+														"end",
+														"rects"
+													]
+												},
+												{
+													"type": "null"
+												}
+											]
 										},
 										"created_at": {
 											"type": "string"
@@ -4240,7 +5583,8 @@
 											"type": [
 												"string",
 												"null"
-											]
+											],
+											"description": "The highlight's plain-text comment, or null when it has none. Comment timestamps are replication metadata and stay out of the public API."
 										}
 									},
 									"required": [
@@ -4525,11 +5869,109 @@
 													"type": "string"
 												},
 												"location": {
-													"type": [
-														"object",
-														"null"
-													],
-													"additionalProperties": {}
+													"anyOf": [
+														{
+															"type": "object",
+															"properties": {
+																"startPath": {
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	}
+																},
+																"startOffset": {
+																	"type": "integer",
+																	"minimum": 0
+																},
+																"endPath": {
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	}
+																},
+																"endOffset": {
+																	"type": "integer",
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"startPath",
+																"startOffset",
+																"endPath",
+																"endOffset"
+															]
+														},
+														{
+															"type": "object",
+															"properties": {
+																"kind": {
+																	"type": "string",
+																	"enum": [
+																		"pdf"
+																	]
+																},
+																"page": {
+																	"type": "integer",
+																	"minimum": 1,
+																	"maximum": 100000
+																},
+																"start": {
+																	"type": "integer",
+																	"minimum": 0
+																},
+																"end": {
+																	"type": "integer",
+																	"exclusiveMinimum": 0
+																},
+																"rects": {
+																	"type": "array",
+																	"items": {
+																		"type": "object",
+																		"properties": {
+																			"x": {
+																				"type": "number",
+																				"minimum": 0,
+																				"maximum": 1
+																			},
+																			"y": {
+																				"type": "number",
+																				"minimum": 0,
+																				"maximum": 1
+																			},
+																			"w": {
+																				"type": "number",
+																				"exclusiveMinimum": 0,
+																				"maximum": 1
+																			},
+																			"h": {
+																				"type": "number",
+																				"exclusiveMinimum": 0,
+																				"maximum": 1
+																			}
+																		},
+																		"required": [
+																			"x",
+																			"y",
+																			"w",
+																			"h"
+																		]
+																	},
+																	"minItems": 1,
+																	"maxItems": 64
+																}
+															},
+															"required": [
+																"kind",
+																"page",
+																"start",
+																"end",
+																"rects"
+															]
+														},
+														{
+															"type": "null"
+														}
+													]
 												},
 												"created_at": {
 													"type": "string"
@@ -4541,7 +5983,8 @@
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The highlight's plain-text comment, or null when it has none. Comment timestamps are replication metadata and stay out of the public API."
 												}
 											},
 											"required": [
@@ -4702,8 +6145,109 @@
 													"type": "string"
 												},
 												"location": {
-													"type": "object",
-													"additionalProperties": {}
+													"anyOf": [
+														{
+															"type": "object",
+															"properties": {
+																"startPath": {
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	}
+																},
+																"startOffset": {
+																	"type": "integer",
+																	"minimum": 0
+																},
+																"endPath": {
+																	"type": "array",
+																	"items": {
+																		"type": "number"
+																	}
+																},
+																"endOffset": {
+																	"type": "integer",
+																	"minimum": 0
+																}
+															},
+															"required": [
+																"startPath",
+																"startOffset",
+																"endPath",
+																"endOffset"
+															]
+														},
+														{
+															"type": "object",
+															"properties": {
+																"kind": {
+																	"type": "string",
+																	"enum": [
+																		"pdf"
+																	]
+																},
+																"page": {
+																	"type": "integer",
+																	"minimum": 1,
+																	"maximum": 100000
+																},
+																"start": {
+																	"type": "integer",
+																	"minimum": 0
+																},
+																"end": {
+																	"type": "integer",
+																	"exclusiveMinimum": 0
+																},
+																"rects": {
+																	"type": "array",
+																	"items": {
+																		"type": "object",
+																		"properties": {
+																			"x": {
+																				"type": "number",
+																				"minimum": 0,
+																				"maximum": 1
+																			},
+																			"y": {
+																				"type": "number",
+																				"minimum": 0,
+																				"maximum": 1
+																			},
+																			"w": {
+																				"type": "number",
+																				"exclusiveMinimum": 0,
+																				"maximum": 1
+																			},
+																			"h": {
+																				"type": "number",
+																				"exclusiveMinimum": 0,
+																				"maximum": 1
+																			}
+																		},
+																		"required": [
+																			"x",
+																			"y",
+																			"w",
+																			"h"
+																		]
+																	},
+																	"minItems": 1,
+																	"maxItems": 64
+																}
+															},
+															"required": [
+																"kind",
+																"page",
+																"start",
+																"end",
+																"rects"
+															]
+														},
+														{
+															"type": "null"
+														}
+													]
 												},
 												"created_at": {
 													"type": "string"
@@ -4715,7 +6259,8 @@
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The highlight's plain-text comment, or null when it has none. Comment timestamps are replication metadata and stay out of the public API."
 												}
 											},
 											"required": [
@@ -6431,11 +7976,13 @@
 												"properties": {
 													"id": {
 														"type": "string",
-														"format": "uuid"
+														"format": "uuid",
+														"description": "The unique identifier for the saved URL."
 													},
 													"url": {
 														"type": "string",
-														"format": "uri"
+														"format": "uri",
+														"description": "The URL that was saved."
 													},
 													"metadata_status": {
 														"type": "string",
@@ -6444,98 +7991,231 @@
 															"success",
 															"fail",
 															"filtered"
-														]
+														],
+														"description": "The current metadata status of the saved URL."
 													},
 													"metadata_fetched_at": {
 														"type": [
 															"string",
 															"null"
 														],
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the metadata was last fetched."
 													},
 													"has_content": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 													},
 													"has_original": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 													},
 													"image_url": {
 														"type": [
 															"string",
 															"null"
 														],
-														"format": "uri"
+														"format": "uri",
+														"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 													},
 													"image_alt": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The alt text for the associated image."
 													},
 													"content_type": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The HTTP content-type of the saved URL."
 													},
 													"url_type": {
-														"type": "string"
+														"type": "string",
+														"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 													},
 													"site_name": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "Site name associated with the saved URL."
 													},
 													"title": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The title of the saved URL."
 													},
 													"description": {
 														"type": [
 															"string",
 															"null"
-														]
+														],
+														"description": "The description of the saved URL."
 													},
 													"is_favorite": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the saved URL is marked as a favorite."
 													},
 													"is_archived": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the saved URL has been archived."
 													},
 													"is_trashed": {
-														"type": "boolean"
+														"type": "boolean",
+														"description": "Whether the saved URL is currently in Trash."
 													},
 													"created_at": {
 														"type": "string",
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the save was created."
 													},
 													"updated_at": {
 														"type": "string",
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the save was last updated."
 													},
 													"last_added_at": {
 														"type": "string",
-														"format": "date-time"
+														"format": "date-time",
+														"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 													},
 													"attributes": {
 														"type": "object",
-														"additionalProperties": {}
+														"properties": {
+															"from_label": {
+																"type": [
+																	"string",
+																	"null"
+																],
+																"description": "Original sender display name; null when the sender supplied none."
+															},
+															"from_email": {
+																"type": "string",
+																"description": "Original sender address; always present."
+															},
+															"message_id": {
+																"type": "string",
+																"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+															},
+															"body_size": {
+																"type": "number",
+																"description": "UTF-8 byte length of the stored original HTML at capture time."
+															},
+															"image": {
+																"type": [
+																	"object",
+																	"null"
+																],
+																"properties": {
+																	"url": {
+																		"type": "string"
+																	},
+																	"width": {
+																		"type": "number"
+																	},
+																	"height": {
+																		"type": "number"
+																	},
+																	"source": {
+																		"type": "string"
+																	},
+																	"alt": {
+																		"type": [
+																			"string",
+																			"null"
+																		]
+																	},
+																	"caption": {
+																		"type": [
+																			"string",
+																			"null"
+																		]
+																	}
+																},
+																"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+															},
+															"reading_time": {
+																"type": "number",
+																"description": "Whole minutes to read an article; present only when extraction found its content."
+															},
+															"source_format": {
+																"type": "string",
+																"enum": [
+																	"docx",
+																	"doc",
+																	"odt",
+																	"rtf",
+																	"pptx",
+																	"ppt",
+																	"odp"
+																]
+															},
+															"office_error_code": {
+																"type": "string",
+																"enum": [
+																	"office_too_large",
+																	"office_fetch_failed",
+																	"office_invalid",
+																	"office_encrypted",
+																	"office_convert_failed",
+																	"office_extraction_failed",
+																	"office_converter_not_configured",
+																	"office_converter_unreachable"
+																]
+															},
+															"pdf_error_code": {
+																"type": "string",
+																"enum": [
+																	"pdf_too_large",
+																	"pdf_fetch_failed",
+																	"pdf_invalid",
+																	"pdf_encrypted",
+																	"pdf_extraction_failed"
+																]
+															},
+															"fetch_error_code": {
+																"type": "string",
+																"enum": [
+																	"private_address_blocked",
+																	"reserved_address_blocked",
+																	"fetch_failed",
+																	"fetch_timeout",
+																	"tls_error",
+																	"too_large",
+																	"http_error"
+																]
+															},
+															"fetch_http_status": {
+																"type": "integer"
+															},
+															"byline": {
+																"type": "string"
+															},
+															"published_at": {
+																"type": "string"
+															}
+														},
+														"description": "Additional attributes associated with the saved URL."
 													},
 													"tags": {
 														"type": "array",
 														"items": {
 															"type": "string"
-														}
+														},
+														"description": "Tag names associated with the saved URL."
 													},
 													"read_at": {
 														"type": [
 															"string",
 															"null"
 														],
-														"format": "date-time"
+														"format": "date-time",
+														"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 													},
 													"reading_progress": {
 														"type": [
@@ -6546,17 +8226,20 @@
 															"ratio": {
 																"type": "number",
 																"minimum": 0,
-																"maximum": 1
+																"maximum": 1,
+																"description": "Scroll-derived reading percentage from 0 to 1."
 															},
 															"updated_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Server timestamp of the last persisted progress write."
 															}
 														},
 														"required": [
 															"ratio",
 															"updated_at"
-														]
+														],
+														"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 													}
 												},
 												"required": [
@@ -8173,11 +9856,13 @@
 														"properties": {
 															"id": {
 																"type": "string",
-																"format": "uuid"
+																"format": "uuid",
+																"description": "The unique identifier for the saved URL."
 															},
 															"url": {
 																"type": "string",
-																"format": "uri"
+																"format": "uri",
+																"description": "The URL that was saved."
 															},
 															"metadata_status": {
 																"type": "string",
@@ -8186,98 +9871,231 @@
 																	"success",
 																	"fail",
 																	"filtered"
-																]
+																],
+																"description": "The current metadata status of the saved URL."
 															},
 															"metadata_fetched_at": {
 																"type": [
 																	"string",
 																	"null"
 																],
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the metadata was last fetched."
 															},
 															"has_content": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 															},
 															"has_original": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 															},
 															"image_url": {
 																"type": [
 																	"string",
 																	"null"
 																],
-																"format": "uri"
+																"format": "uri",
+																"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 															},
 															"image_alt": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The alt text for the associated image."
 															},
 															"content_type": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The HTTP content-type of the saved URL."
 															},
 															"url_type": {
-																"type": "string"
+																"type": "string",
+																"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 															},
 															"site_name": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "Site name associated with the saved URL."
 															},
 															"title": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The title of the saved URL."
 															},
 															"description": {
 																"type": [
 																	"string",
 																	"null"
-																]
+																],
+																"description": "The description of the saved URL."
 															},
 															"is_favorite": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the saved URL is marked as a favorite."
 															},
 															"is_archived": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the saved URL has been archived."
 															},
 															"is_trashed": {
-																"type": "boolean"
+																"type": "boolean",
+																"description": "Whether the saved URL is currently in Trash."
 															},
 															"created_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the save was created."
 															},
 															"updated_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the save was last updated."
 															},
 															"last_added_at": {
 																"type": "string",
-																"format": "date-time"
+																"format": "date-time",
+																"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 															},
 															"attributes": {
 																"type": "object",
-																"additionalProperties": {}
+																"properties": {
+																	"from_label": {
+																		"type": [
+																			"string",
+																			"null"
+																		],
+																		"description": "Original sender display name; null when the sender supplied none."
+																	},
+																	"from_email": {
+																		"type": "string",
+																		"description": "Original sender address; always present."
+																	},
+																	"message_id": {
+																		"type": "string",
+																		"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+																	},
+																	"body_size": {
+																		"type": "number",
+																		"description": "UTF-8 byte length of the stored original HTML at capture time."
+																	},
+																	"image": {
+																		"type": [
+																			"object",
+																			"null"
+																		],
+																		"properties": {
+																			"url": {
+																				"type": "string"
+																			},
+																			"width": {
+																				"type": "number"
+																			},
+																			"height": {
+																				"type": "number"
+																			},
+																			"source": {
+																				"type": "string"
+																			},
+																			"alt": {
+																				"type": [
+																					"string",
+																					"null"
+																				]
+																			},
+																			"caption": {
+																				"type": [
+																					"string",
+																					"null"
+																				]
+																			}
+																		},
+																		"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+																	},
+																	"reading_time": {
+																		"type": "number",
+																		"description": "Whole minutes to read an article; present only when extraction found its content."
+																	},
+																	"source_format": {
+																		"type": "string",
+																		"enum": [
+																			"docx",
+																			"doc",
+																			"odt",
+																			"rtf",
+																			"pptx",
+																			"ppt",
+																			"odp"
+																		]
+																	},
+																	"office_error_code": {
+																		"type": "string",
+																		"enum": [
+																			"office_too_large",
+																			"office_fetch_failed",
+																			"office_invalid",
+																			"office_encrypted",
+																			"office_convert_failed",
+																			"office_extraction_failed",
+																			"office_converter_not_configured",
+																			"office_converter_unreachable"
+																		]
+																	},
+																	"pdf_error_code": {
+																		"type": "string",
+																		"enum": [
+																			"pdf_too_large",
+																			"pdf_fetch_failed",
+																			"pdf_invalid",
+																			"pdf_encrypted",
+																			"pdf_extraction_failed"
+																		]
+																	},
+																	"fetch_error_code": {
+																		"type": "string",
+																		"enum": [
+																			"private_address_blocked",
+																			"reserved_address_blocked",
+																			"fetch_failed",
+																			"fetch_timeout",
+																			"tls_error",
+																			"too_large",
+																			"http_error"
+																		]
+																	},
+																	"fetch_http_status": {
+																		"type": "integer"
+																	},
+																	"byline": {
+																		"type": "string"
+																	},
+																	"published_at": {
+																		"type": "string"
+																	}
+																},
+																"description": "Additional attributes associated with the saved URL."
 															},
 															"tags": {
 																"type": "array",
 																"items": {
 																	"type": "string"
-																}
+																},
+																"description": "Tag names associated with the saved URL."
 															},
 															"read_at": {
 																"type": [
 																	"string",
 																	"null"
 																],
-																"format": "date-time"
+																"format": "date-time",
+																"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 															},
 															"reading_progress": {
 																"type": [
@@ -8288,17 +10106,20 @@
 																	"ratio": {
 																		"type": "number",
 																		"minimum": 0,
-																		"maximum": 1
+																		"maximum": 1,
+																		"description": "Scroll-derived reading percentage from 0 to 1."
 																	},
 																	"updated_at": {
 																		"type": "string",
-																		"format": "date-time"
+																		"format": "date-time",
+																		"description": "Server timestamp of the last persisted progress write."
 																	}
 																},
 																"required": [
 																	"ratio",
 																	"updated_at"
-																]
+																],
+																"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 															}
 														},
 														"required": [
@@ -8696,11 +10517,13 @@
 											"properties": {
 												"id": {
 													"type": "string",
-													"format": "uuid"
+													"format": "uuid",
+													"description": "The unique identifier for the saved URL."
 												},
 												"url": {
 													"type": "string",
-													"format": "uri"
+													"format": "uri",
+													"description": "The URL that was saved."
 												},
 												"metadata_status": {
 													"type": "string",
@@ -8709,98 +10532,231 @@
 														"success",
 														"fail",
 														"filtered"
-													]
+													],
+													"description": "The current metadata status of the saved URL."
 												},
 												"metadata_fetched_at": {
 													"type": [
 														"string",
 														"null"
 													],
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the metadata was last fetched."
 												},
 												"has_content": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 												},
 												"has_original": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 												},
 												"image_url": {
 													"type": [
 														"string",
 														"null"
 													],
-													"format": "uri"
+													"format": "uri",
+													"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 												},
 												"image_alt": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The alt text for the associated image."
 												},
 												"content_type": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The HTTP content-type of the saved URL."
 												},
 												"url_type": {
-													"type": "string"
+													"type": "string",
+													"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 												},
 												"site_name": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "Site name associated with the saved URL."
 												},
 												"title": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The title of the saved URL."
 												},
 												"description": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The description of the saved URL."
 												},
 												"is_favorite": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the saved URL is marked as a favorite."
 												},
 												"is_archived": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the saved URL has been archived."
 												},
 												"is_trashed": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the saved URL is currently in Trash."
 												},
 												"created_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the save was created."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the save was last updated."
 												},
 												"last_added_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 												},
 												"attributes": {
 													"type": "object",
-													"additionalProperties": {}
+													"properties": {
+														"from_label": {
+															"type": [
+																"string",
+																"null"
+															],
+															"description": "Original sender display name; null when the sender supplied none."
+														},
+														"from_email": {
+															"type": "string",
+															"description": "Original sender address; always present."
+														},
+														"message_id": {
+															"type": "string",
+															"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+														},
+														"body_size": {
+															"type": "number",
+															"description": "UTF-8 byte length of the stored original HTML at capture time."
+														},
+														"image": {
+															"type": [
+																"object",
+																"null"
+															],
+															"properties": {
+																"url": {
+																	"type": "string"
+																},
+																"width": {
+																	"type": "number"
+																},
+																"height": {
+																	"type": "number"
+																},
+																"source": {
+																	"type": "string"
+																},
+																"alt": {
+																	"type": [
+																		"string",
+																		"null"
+																	]
+																},
+																"caption": {
+																	"type": [
+																		"string",
+																		"null"
+																	]
+																}
+															},
+															"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+														},
+														"reading_time": {
+															"type": "number",
+															"description": "Whole minutes to read an article; present only when extraction found its content."
+														},
+														"source_format": {
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														"office_error_code": {
+															"type": "string",
+															"enum": [
+																"office_too_large",
+																"office_fetch_failed",
+																"office_invalid",
+																"office_encrypted",
+																"office_convert_failed",
+																"office_extraction_failed",
+																"office_converter_not_configured",
+																"office_converter_unreachable"
+															]
+														},
+														"pdf_error_code": {
+															"type": "string",
+															"enum": [
+																"pdf_too_large",
+																"pdf_fetch_failed",
+																"pdf_invalid",
+																"pdf_encrypted",
+																"pdf_extraction_failed"
+															]
+														},
+														"fetch_error_code": {
+															"type": "string",
+															"enum": [
+																"private_address_blocked",
+																"reserved_address_blocked",
+																"fetch_failed",
+																"fetch_timeout",
+																"tls_error",
+																"too_large",
+																"http_error"
+															]
+														},
+														"fetch_http_status": {
+															"type": "integer"
+														},
+														"byline": {
+															"type": "string"
+														},
+														"published_at": {
+															"type": "string"
+														}
+													},
+													"description": "Additional attributes associated with the saved URL."
 												},
 												"tags": {
 													"type": "array",
 													"items": {
 														"type": "string"
-													}
+													},
+													"description": "Tag names associated with the saved URL."
 												},
 												"read_at": {
 													"type": [
 														"string",
 														"null"
 													],
-													"format": "date-time"
+													"format": "date-time",
+													"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 												},
 												"reading_progress": {
 													"type": [
@@ -8811,17 +10767,20 @@
 														"ratio": {
 															"type": "number",
 															"minimum": 0,
-															"maximum": 1
+															"maximum": 1,
+															"description": "Scroll-derived reading percentage from 0 to 1."
 														},
 														"updated_at": {
 															"type": "string",
-															"format": "date-time"
+															"format": "date-time",
+															"description": "Server timestamp of the last persisted progress write."
 														}
 													},
 													"required": [
 														"ratio",
 														"updated_at"
-													]
+													],
+													"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 												}
 											},
 											"required": [
@@ -9033,11 +10992,13 @@
 											"properties": {
 												"id": {
 													"type": "string",
-													"format": "uuid"
+													"format": "uuid",
+													"description": "The unique identifier for the saved URL."
 												},
 												"url": {
 													"type": "string",
-													"format": "uri"
+													"format": "uri",
+													"description": "The URL that was saved."
 												},
 												"metadata_status": {
 													"type": "string",
@@ -9046,98 +11007,231 @@
 														"success",
 														"fail",
 														"filtered"
-													]
+													],
+													"description": "The current metadata status of the saved URL."
 												},
 												"metadata_fetched_at": {
 													"type": [
 														"string",
 														"null"
 													],
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the metadata was last fetched."
 												},
 												"has_content": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the save has a `content_src`, the artifact its viewer renders (extracted HTML, an image, or a PDF). True does not mean the content is HTML."
 												},
 												"has_original": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
 												},
 												"image_url": {
 													"type": [
 														"string",
 														"null"
 													],
-													"format": "uri"
+													"format": "uri",
+													"description": "The full URL of the image (open graph or otherwise) associated with the saved URL."
 												},
 												"image_alt": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The alt text for the associated image."
 												},
 												"content_type": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The HTTP content-type of the saved URL."
 												},
 												"url_type": {
-													"type": "string"
+													"type": "string",
+													"description": "The type of the saved URL (e.g., 'article', 'video', 'other')."
 												},
 												"site_name": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "Site name associated with the saved URL."
 												},
 												"title": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The title of the saved URL."
 												},
 												"description": {
 													"type": [
 														"string",
 														"null"
-													]
+													],
+													"description": "The description of the saved URL."
 												},
 												"is_favorite": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the saved URL is marked as a favorite."
 												},
 												"is_archived": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the saved URL has been archived."
 												},
 												"is_trashed": {
-													"type": "boolean"
+													"type": "boolean",
+													"description": "Whether the saved URL is currently in Trash."
 												},
 												"created_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the save was created."
 												},
 												"updated_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the save was last updated."
 												},
 												"last_added_at": {
 													"type": "string",
-													"format": "date-time"
+													"format": "date-time",
+													"description": "Timestamp when the save was last added. When the same URL is saved multiple times, this reflects the most recent save time."
 												},
 												"attributes": {
 													"type": "object",
-													"additionalProperties": {}
+													"properties": {
+														"from_label": {
+															"type": [
+																"string",
+																"null"
+															],
+															"description": "Original sender display name; null when the sender supplied none."
+														},
+														"from_email": {
+															"type": "string",
+															"description": "Original sender address; always present."
+														},
+														"message_id": {
+															"type": "string",
+															"description": "Normalized or synthesized Message-ID used for deduplication. Retained for support and debugging, and never rendered in the UI."
+														},
+														"body_size": {
+															"type": "number",
+															"description": "UTF-8 byte length of the stored original HTML at capture time."
+														},
+														"image": {
+															"type": [
+																"object",
+																"null"
+															],
+															"properties": {
+																"url": {
+																	"type": "string"
+																},
+																"width": {
+																	"type": "number"
+																},
+																"height": {
+																	"type": "number"
+																},
+																"source": {
+																	"type": "string"
+																},
+																"alt": {
+																	"type": [
+																		"string",
+																		"null"
+																	]
+																},
+																"caption": {
+																	"type": [
+																		"string",
+																		"null"
+																	]
+																}
+															},
+															"description": "The card image's source and stored dimensions. Its keys depend on the save type."
+														},
+														"reading_time": {
+															"type": "number",
+															"description": "Whole minutes to read an article; present only when extraction found its content."
+														},
+														"source_format": {
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														"office_error_code": {
+															"type": "string",
+															"enum": [
+																"office_too_large",
+																"office_fetch_failed",
+																"office_invalid",
+																"office_encrypted",
+																"office_convert_failed",
+																"office_extraction_failed",
+																"office_converter_not_configured",
+																"office_converter_unreachable"
+															]
+														},
+														"pdf_error_code": {
+															"type": "string",
+															"enum": [
+																"pdf_too_large",
+																"pdf_fetch_failed",
+																"pdf_invalid",
+																"pdf_encrypted",
+																"pdf_extraction_failed"
+															]
+														},
+														"fetch_error_code": {
+															"type": "string",
+															"enum": [
+																"private_address_blocked",
+																"reserved_address_blocked",
+																"fetch_failed",
+																"fetch_timeout",
+																"tls_error",
+																"too_large",
+																"http_error"
+															]
+														},
+														"fetch_http_status": {
+															"type": "integer"
+														},
+														"byline": {
+															"type": "string"
+														},
+														"published_at": {
+															"type": "string"
+														}
+													},
+													"description": "Additional attributes associated with the saved URL."
 												},
 												"tags": {
 													"type": "array",
 													"items": {
 														"type": "string"
-													}
+													},
+													"description": "Tag names associated with the saved URL."
 												},
 												"read_at": {
 													"type": [
 														"string",
 														"null"
 													],
-													"format": "date-time"
+													"format": "date-time",
+													"description": "When the user explicitly marked this save read, or null. A non-null value means Read; null with recorded progress means Reading; null without progress means Unread. Progress writes never touch this field, so a late-arriving position cannot demote a Read article back to Reading."
 												},
 												"reading_progress": {
 													"type": [
@@ -9148,17 +11242,20 @@
 														"ratio": {
 															"type": "number",
 															"minimum": 0,
-															"maximum": 1
+															"maximum": 1,
+															"description": "Scroll-derived reading percentage from 0 to 1."
 														},
 														"updated_at": {
 															"type": "string",
-															"format": "date-time"
+															"format": "date-time",
+															"description": "Server timestamp of the last persisted progress write."
 														}
 													},
 													"required": [
 														"ratio",
 														"updated_at"
-													]
+													],
+													"description": "Recorded reading progress, or null when the save has none. Always null for a save that is not an article with reader content."
 												}
 											},
 											"required": [
