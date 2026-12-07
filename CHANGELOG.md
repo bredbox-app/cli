@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.3](https://github.com/bredbox-app/cli/compare/cli-v0.5.2...cli-v0.5.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* Sync generated files with the live API ([3ace13c](https://github.com/bredbox-app/cli/commit/3ace13c86363257ad22bbd56b9d57448ef120aba))
+* Sync with live API ([#16](https://github.com/bredbox-app/cli/issues/16)) ([3ace13c](https://github.com/bredbox-app/cli/commit/3ace13c86363257ad22bbd56b9d57448ef120aba))
+
 ## [0.5.2](https://github.com/bredbox-app/cli/compare/cli-v0.5.1...cli-v0.5.2) (2026-11-16)
 
 
