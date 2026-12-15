@@ -202,7 +202,7 @@
 													},
 													"has_original": {
 														"type": "boolean",
-														"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+														"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 													},
 													"image_url": {
 														"type": [
@@ -338,16 +338,32 @@
 																"description": "Whole minutes to read an article; present only when extraction found its content."
 															},
 															"source_format": {
-																"type": "string",
-																"enum": [
-																	"docx",
-																	"doc",
-																	"odt",
-																	"rtf",
-																	"pptx",
-																	"ppt",
-																	"odp"
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"enum": [
+																			"docx",
+																			"doc",
+																			"odt",
+																			"rtf",
+																			"pptx",
+																			"ppt",
+																			"odp"
+																		]
+																	},
+																	{
+																		"type": "string",
+																		"enum": [
+																			"md",
+																			"txt"
+																		]
+																	}
 																]
+															},
+															"source_filename": {
+																"type": "string",
+																"minLength": 1,
+																"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 															},
 															"office_error_code": {
 																"type": "string",
@@ -596,6 +612,22 @@
 									"html": {
 										"type": "string"
 									},
+									"content_type": {
+										"type": "string",
+										"enum": [
+											"text/html",
+											"text/markdown",
+											"text/plain"
+										],
+										"description": "The media type of the document html was captured from, as document.contentType reports it. Allowed only with html; omitted means text/html."
+									},
+									"charset": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 40,
+										"pattern": "^[A-Za-z0-9._:-]+$",
+										"description": "The encoding the browser decoded the text document with, as document.characterSet reports it. Allowed only with a content_type of text/markdown or text/plain."
+									},
 									"tags": {
 										"type": "array",
 										"items": {
@@ -662,7 +694,7 @@
 										},
 										"has_original": {
 											"type": "boolean",
-											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 										},
 										"image_url": {
 											"type": [
@@ -798,16 +830,32 @@
 													"description": "Whole minutes to read an article; present only when extraction found its content."
 												},
 												"source_format": {
-													"type": "string",
-													"enum": [
-														"docx",
-														"doc",
-														"odt",
-														"rtf",
-														"pptx",
-														"ppt",
-														"odp"
+													"anyOf": [
+														{
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														{
+															"type": "string",
+															"enum": [
+																"md",
+																"txt"
+															]
+														}
 													]
+												},
+												"source_filename": {
+													"type": "string",
+													"minLength": 1,
+													"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 												},
 												"office_error_code": {
 													"type": "string",
@@ -966,7 +1014,7 @@
 										},
 										"has_original": {
 											"type": "boolean",
-											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 										},
 										"image_url": {
 											"type": [
@@ -1102,16 +1150,32 @@
 													"description": "Whole minutes to read an article; present only when extraction found its content."
 												},
 												"source_format": {
-													"type": "string",
-													"enum": [
-														"docx",
-														"doc",
-														"odt",
-														"rtf",
-														"pptx",
-														"ppt",
-														"odp"
+													"anyOf": [
+														{
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														{
+															"type": "string",
+															"enum": [
+																"md",
+																"txt"
+															]
+														}
 													]
+												},
+												"source_filename": {
+													"type": "string",
+													"minLength": 1,
+													"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 												},
 												"office_error_code": {
 													"type": "string",
@@ -1482,7 +1546,7 @@
 															},
 															"has_original": {
 																"type": "boolean",
-																"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+																"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 															},
 															"image_url": {
 																"type": [
@@ -1618,16 +1682,32 @@
 																		"description": "Whole minutes to read an article; present only when extraction found its content."
 																	},
 																	"source_format": {
-																		"type": "string",
-																		"enum": [
-																			"docx",
-																			"doc",
-																			"odt",
-																			"rtf",
-																			"pptx",
-																			"ppt",
-																			"odp"
+																		"anyOf": [
+																			{
+																				"type": "string",
+																				"enum": [
+																					"docx",
+																					"doc",
+																					"odt",
+																					"rtf",
+																					"pptx",
+																					"ppt",
+																					"odp"
+																				]
+																			},
+																			{
+																				"type": "string",
+																				"enum": [
+																					"md",
+																					"txt"
+																				]
+																			}
 																		]
+																	},
+																	"source_filename": {
+																		"type": "string",
+																		"minLength": 1,
+																		"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 																	},
 																	"office_error_code": {
 																		"type": "string",
@@ -2065,7 +2145,7 @@
 										},
 										"has_original": {
 											"type": "boolean",
-											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 										},
 										"image_url": {
 											"type": [
@@ -2201,16 +2281,32 @@
 													"description": "Whole minutes to read an article; present only when extraction found its content."
 												},
 												"source_format": {
-													"type": "string",
-													"enum": [
-														"docx",
-														"doc",
-														"odt",
-														"rtf",
-														"pptx",
-														"ppt",
-														"odp"
+													"anyOf": [
+														{
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														{
+															"type": "string",
+															"enum": [
+																"md",
+																"txt"
+															]
+														}
 													]
+												},
+												"source_filename": {
+													"type": "string",
+													"minLength": 1,
+													"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 												},
 												"office_error_code": {
 													"type": "string",
@@ -2503,7 +2599,7 @@
 										},
 										"has_original": {
 											"type": "boolean",
-											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 										},
 										"image_url": {
 											"type": [
@@ -2639,16 +2735,32 @@
 													"description": "Whole minutes to read an article; present only when extraction found its content."
 												},
 												"source_format": {
-													"type": "string",
-													"enum": [
-														"docx",
-														"doc",
-														"odt",
-														"rtf",
-														"pptx",
-														"ppt",
-														"odp"
+													"anyOf": [
+														{
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														{
+															"type": "string",
+															"enum": [
+																"md",
+																"txt"
+															]
+														}
 													]
+												},
+												"source_filename": {
+													"type": "string",
+													"minLength": 1,
+													"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 												},
 												"office_error_code": {
 													"type": "string",
@@ -2922,7 +3034,7 @@
 										},
 										"has_original": {
 											"type": "boolean",
-											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 										},
 										"image_url": {
 											"type": [
@@ -3058,16 +3170,32 @@
 													"description": "Whole minutes to read an article; present only when extraction found its content."
 												},
 												"source_format": {
-													"type": "string",
-													"enum": [
-														"docx",
-														"doc",
-														"odt",
-														"rtf",
-														"pptx",
-														"ppt",
-														"odp"
+													"anyOf": [
+														{
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														{
+															"type": "string",
+															"enum": [
+																"md",
+																"txt"
+															]
+														}
 													]
+												},
+												"source_filename": {
+													"type": "string",
+													"minLength": 1,
+													"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 												},
 												"office_error_code": {
 													"type": "string",
@@ -3429,7 +3557,7 @@
 				"summary": "Get content for a save",
 				"x-fern-sdk-group-name": "saves",
 				"x-fern-sdk-method-name": "getContent",
-				"description": "Retrieves the content for a given save. Use the `format` query param to filter by content type, retrieve extracted text, download the file retained for a PDF or office document save (`original`), or download the PDF an office document was converted to (`converted`).",
+				"description": "Retrieves the content for a given save. Use the `format` query param to filter by content type, retrieve extracted text, download the file retained for a PDF, office document, email, or Markdown or plain-text article save (`original`), or download the PDF an office document was converted to (`converted`).",
 				"operationId": "get_SavesContent",
 				"parameters": [
 					{
@@ -3481,6 +3609,11 @@
 								}
 							},
 							"text/plain": {
+								"schema": {
+									"type": "string"
+								}
+							},
+							"text/markdown": {
 								"schema": {
 									"type": "string"
 								}
@@ -4689,7 +4822,7 @@
 										},
 										"has_original": {
 											"type": "boolean",
-											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+											"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 										},
 										"image_url": {
 											"type": [
@@ -4825,16 +4958,32 @@
 													"description": "Whole minutes to read an article; present only when extraction found its content."
 												},
 												"source_format": {
-													"type": "string",
-													"enum": [
-														"docx",
-														"doc",
-														"odt",
-														"rtf",
-														"pptx",
-														"ppt",
-														"odp"
+													"anyOf": [
+														{
+															"type": "string",
+															"enum": [
+																"docx",
+																"doc",
+																"odt",
+																"rtf",
+																"pptx",
+																"ppt",
+																"odp"
+															]
+														},
+														{
+															"type": "string",
+															"enum": [
+																"md",
+																"txt"
+															]
+														}
 													]
+												},
+												"source_filename": {
+													"type": "string",
+													"minLength": 1,
+													"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 												},
 												"office_error_code": {
 													"type": "string",
@@ -8008,7 +8157,7 @@
 													},
 													"has_original": {
 														"type": "boolean",
-														"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+														"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 													},
 													"image_url": {
 														"type": [
@@ -8144,16 +8293,32 @@
 																"description": "Whole minutes to read an article; present only when extraction found its content."
 															},
 															"source_format": {
-																"type": "string",
-																"enum": [
-																	"docx",
-																	"doc",
-																	"odt",
-																	"rtf",
-																	"pptx",
-																	"ppt",
-																	"odp"
+																"anyOf": [
+																	{
+																		"type": "string",
+																		"enum": [
+																			"docx",
+																			"doc",
+																			"odt",
+																			"rtf",
+																			"pptx",
+																			"ppt",
+																			"odp"
+																		]
+																	},
+																	{
+																		"type": "string",
+																		"enum": [
+																			"md",
+																			"txt"
+																		]
+																	}
 																]
+															},
+															"source_filename": {
+																"type": "string",
+																"minLength": 1,
+																"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 															},
 															"office_error_code": {
 																"type": "string",
@@ -9888,7 +10053,7 @@
 															},
 															"has_original": {
 																"type": "boolean",
-																"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+																"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 															},
 															"image_url": {
 																"type": [
@@ -10024,16 +10189,32 @@
 																		"description": "Whole minutes to read an article; present only when extraction found its content."
 																	},
 																	"source_format": {
-																		"type": "string",
-																		"enum": [
-																			"docx",
-																			"doc",
-																			"odt",
-																			"rtf",
-																			"pptx",
-																			"ppt",
-																			"odp"
+																		"anyOf": [
+																			{
+																				"type": "string",
+																				"enum": [
+																					"docx",
+																					"doc",
+																					"odt",
+																					"rtf",
+																					"pptx",
+																					"ppt",
+																					"odp"
+																				]
+																			},
+																			{
+																				"type": "string",
+																				"enum": [
+																					"md",
+																					"txt"
+																				]
+																			}
 																		]
+																	},
+																	"source_filename": {
+																		"type": "string",
+																		"minLength": 1,
+																		"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 																	},
 																	"office_error_code": {
 																		"type": "string",
@@ -10549,7 +10730,7 @@
 												},
 												"has_original": {
 													"type": "boolean",
-													"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+													"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 												},
 												"image_url": {
 													"type": [
@@ -10685,16 +10866,32 @@
 															"description": "Whole minutes to read an article; present only when extraction found its content."
 														},
 														"source_format": {
-															"type": "string",
-															"enum": [
-																"docx",
-																"doc",
-																"odt",
-																"rtf",
-																"pptx",
-																"ppt",
-																"odp"
+															"anyOf": [
+																{
+																	"type": "string",
+																	"enum": [
+																		"docx",
+																		"doc",
+																		"odt",
+																		"rtf",
+																		"pptx",
+																		"ppt",
+																		"odp"
+																	]
+																},
+																{
+																	"type": "string",
+																	"enum": [
+																		"md",
+																		"txt"
+																	]
+																}
 															]
+														},
+														"source_filename": {
+															"type": "string",
+															"minLength": 1,
+															"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 														},
 														"office_error_code": {
 															"type": "string",
@@ -11024,7 +11221,7 @@
 												},
 												"has_original": {
 													"type": "boolean",
-													"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent: an article serializes `false`. True for a viewable PDF, an office save's source document, and an email whose original HTML was stored, which is what gates the reader's \"View Original\" action."
+													"description": "Whether a retained original exists for this save. Required on every save of every type, never null and never absent. True when Bredbox retained the file it saved: a viewable PDF, an Office save's source document, a captured email, and a Markdown or plain-text article."
 												},
 												"image_url": {
 													"type": [
@@ -11160,16 +11357,32 @@
 															"description": "Whole minutes to read an article; present only when extraction found its content."
 														},
 														"source_format": {
-															"type": "string",
-															"enum": [
-																"docx",
-																"doc",
-																"odt",
-																"rtf",
-																"pptx",
-																"ppt",
-																"odp"
+															"anyOf": [
+																{
+																	"type": "string",
+																	"enum": [
+																		"docx",
+																		"doc",
+																		"odt",
+																		"rtf",
+																		"pptx",
+																		"ppt",
+																		"odp"
+																	]
+																},
+																{
+																	"type": "string",
+																	"enum": [
+																		"md",
+																		"txt"
+																	]
+																}
 															]
+														},
+														"source_filename": {
+															"type": "string",
+															"minLength": 1,
+															"description": "The decoded file name from a text article's final URL, at most 255 code points; present only on Markdown and plain-text articles."
 														},
 														"office_error_code": {
 															"type": "string",
