@@ -46,6 +46,25 @@ export const saves: CommandGroup = {
 					required: false,
 				},
 				{
+					name: "content-type",
+					wire: "content_type",
+					in: "body",
+					type: "string",
+					required: false,
+					description:
+						"The media type of the document html was captured from, as document.contentType reports it. Allowed only with html; omitted means text/html.",
+					choices: ["text/html", "text/markdown", "text/plain"],
+				},
+				{
+					name: "charset",
+					wire: "charset",
+					in: "body",
+					type: "string",
+					required: false,
+					description:
+						"The encoding the browser decoded the text document with, as document.characterSet reports it. Allowed only with a content_type of text/markdown or text/plain.",
+				},
+				{
 					name: "tag",
 					wire: "tags",
 					in: "body",
@@ -83,7 +102,7 @@ export const saves: CommandGroup = {
 			name: "content",
 			summary: "Get content for a save",
 			description:
-				"Retrieves the content for a given save. Use the `format` query param to filter by content type, retrieve extracted text, download the file retained for a PDF or office document save (`original`), or download the PDF an office document was converted to (`converted`).",
+				"Retrieves the content for a given save. Use the `format` query param to filter by content type, retrieve extracted text, download the file retained for a PDF, office document, email, or Markdown or plain-text article save (`original`), or download the PDF an office document was converted to (`converted`).",
 			method: "GET",
 			path: "/saves/{saveId}/content",
 			args: [
